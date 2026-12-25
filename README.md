@@ -1,112 +1,54 @@
-# DataBase-Project
-Tax Payment Tracking System
-Overview
-The Tax Payment Tracking System is a Django-based web application that helps organizations manage and track tax payments. It allows users to add, update, delete, and filter tax payment records based on due dates. The system also provides a user-friendly interface to monitor the status of payments.
-Features
-- Add new tax payment records.
-- Update existing tax payment records.
-- Delete tax payment records.
-- Filter and view tax records by due date.
-- Maintain distinct due dates for easy reference.
-Installation
-Prerequisites
-Ensure you have the following installed on your system:
-- Python 3.8+
-- Django 3.0+
-- A database (SQLite is used by default)
-Steps
-1. Clone the Repository
+# Tax Payment Tracking System
+
+A Django web application for recording and tracking company tax payments, built as a database project.
+
+## What it does
+
+- Add a tax payment record (company, amount, status, due date, tax rate, and optional payment date)
+- View all records in a table
+- Update an existing record
+- Delete a record
+- Filter records by due date, with the filtered results also available as JSON
+
+## Tech stack
+
+- Python
+- Django (project generated with Django 3.0)
+- SQLite (default database in `settings.py`)
+- HTML template (`index.html`) for the form and records table
+
+## How it works
+
+- `models.py` defines the `TaxPayments` model: `company`, `amount`, `payment_date`, `status` (`Paid` / `Unpaid`), `due_date`, and `tax_rate`.
+- `views.py` handles creating records from the form (with basic required-field validation), updating, deleting, and returning records for a given due date as JSON.
+- `urls.py` routes:
+  - `/` — payment form and list of records
+  - `/delete/<record_id>/` — delete a record
+  - `/update_tax_payment/` — update a record
+  - `/get_records_by_due_date/?due_date=<date>` — records for a due date (JSON)
+
+## Running locally
+
+> **TODO (Mohd):** The repository currently contains the project files flattened at the top level (plus `Tax_Payement_Tracking_System.zip`), and there is no `requirements.txt` or `manage.py` in the repo root, so the steps below will not work as-is from a fresh clone. Before publishing this README, either restore the standard Django project layout (`manage.py`, app package, `templates/`) and add a `requirements.txt`, or replace this section with the exact steps that work with the files as committed.
+
 ```bash
-git clone https://github.com/your-username/tax-payment-tracking-system.git
-cd tax-payment-tracking-system
-```
-2. Create a Virtual Environment
-```bash
+git clone https://github.com/afroz1101/DataBase-Project.git
+cd DataBase-Project
 python -m venv env
-source env/bin/activate    # On Windows: env\Scripts\activate
-```
-3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-4. Apply Migrations
-```bash
-python manage.py makemigrations
+source env/bin/activate        # Windows: env\Scripts\activate
+pip install django             # TODO: replace with requirements.txt once added
 python manage.py migrate
-```
-5. Run the Development Server
-```bash
 python manage.py runserver
 ```
-6. Access the Application
-Open your browser and navigate to:
-http://127.0.0.1:8000/
-Project Structure
-```
-Tax_Payment_Tracking_System/
-|-- manage.py
-|-- db.sqlite3
-|-- users/
-|   |-- migrations/
-|   |-- __init__.py
-|   |-- admin.py
-|   |-- apps.py
-|   |-- models.py
-|   |-- tests.py
-|   |-- views.py
-|-- templates/
-|   |-- index.html
-|-- Tax_Payement_Tracking_System/
-    |-- __init__.py
-    |-- asgi.py
-    |-- settings.py
-    |-- urls.py
-    |-- wsgi.py
-```
-Usage
-### Adding a Tax Payment
-1. Open the application.
-2. Fill in the required fields in the form:
-   - Company Name
-   - Amount
-   - Due Date
-   - Status
-   - Tax Rate
-   - (Optional) Payment Date
-3. Click the Submit button to save the record.
 
-### Updating a Tax Payment
-1. Navigate to the record in the list.
-2. Click the Edit button.
-3. Modify the fields and save the changes.
+Then open http://127.0.0.1:8000/ in your browser.
 
-### Deleting a Tax Payment
-1. Navigate to the record in the list.
-2. Click the Delete button to remove the record.
+## What this project demonstrates
 
-### Filtering by Due Date
-1. Select a due date from the dropdown filter.
-2. View the filtered list of tax payment records.
-API Endpoints
-| Endpoint                                    | Description                                        |
-| ------------------------------------------- | -------------------------------------------------- |
-| `/`                                         | Displays the tax payment form and list of records. |
-| `/delete/<int:record_id>/`                  | Deletes a specific tax payment record.             |
-| `/update_tax_payment/`                      | Updates an existing tax payment record.            |
-| `/get_records_by_due_date/?due_date=<date>` | Fetches records matching a specific due date.      |
-Models
-The `TaxPayments` model has the following fields:
-- **company**: Name of the company.
-- **amount**: Amount of the tax payment.
-- **payment_date**: Date of the payment (optional).
-- **status**: Status of the payment (e.g., Paid, Pending).
-- **due_date**: Date when the payment is due.
-- **tax_rate**: Tax rate applicable.
-Templates
-- `index.html`: Main page displaying the form and list of tax payments.
-Issues and Contributions
-- If you encounter any issues, feel free to open an issue in the GitHub repository.
-- Contributions are welcome! Fork the repository, make your changes, and submit a pull request.
-  
-Author
+- Building a small full-stack CRUD application with Django models, views, URL routing, and templates
+- Working with a relational database (SQLite) through Django's ORM
+- Handling form input, validation, and a JSON endpoint
+
+## Author
+
 Afroz Mohd
